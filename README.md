@@ -4,7 +4,7 @@ Supports Python 3.12, 3.13, 3.14, 64-bit Windows.
 
 Flask + SQLite (`sqlite3`, parameterised queries, no ORM). Runs offline on Windows.
 
-## How to te
+## How to test
 
 ### Install and run on Windows
 
