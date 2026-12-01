@@ -1,9 +1,6 @@
 # Amazing Bargain Central
 
 Supports Python 3.12, 3.13, 3.14, 64-bit Windows.
-(Offline install and all tests verified on 3.14.2; 3.12/3.13 wheel sets verified with pip's resolver;
-3.10/3.11 are not supported offline because `wheels/` has no cp310/cp311 builds of Pillow, cffi, MarkupSafe, wrapt.
-See `evidence/offline_install_check.txt`.)
 
 Flask + SQLite (`sqlite3`, parameterised queries, no ORM). Runs offline on Windows.
 
