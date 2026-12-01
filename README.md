@@ -1,4 +1,4 @@
-# Amazing Bargain Central - secure e-commerce prototype
+# Amazing Bargain Central
 
 Supports Python 3.12, 3.13, 3.14, 64-bit Windows.
 (Offline install and all tests verified on 3.14.2; 3.12/3.13 wheel sets verified with pip's resolver;
@@ -7,24 +7,9 @@ See `evidence/offline_install_check.txt`.)
 
 Flask + SQLite (`sqlite3`, parameterised queries, no ORM). Runs offline on Windows.
 
-Standard controls use well-known libraries, because hand-written crypto, token or image-parsing code is where
-subtle bugs hide:
+## How to te
 
-- **argon2-cffi** (Argon2id password hashing): Argon2id is OWASP's first choice for password storage. It is salted and
-  memory-hard, so GPU guessing is expensive, and the library handles salts, encoding and rehash checks correctly.
-- **Flask-WTF** (CSRF tokens + forms): `CSRFProtect` checks a signed, time-limited token on every POST, so no route
-  can forget the check; it replaced a hand-written session token that never expired (BUGFIXES.md Fix 1).
-- **Flask-Limiter** (rate limits): per-IP and per-account limits with one decorator per route and a standard 429
-  response, instead of hand-written counters that are easy to get wrong.
-- **Pillow** (image checks): actually decodes the file (`verify()`, pixel limit against decompression bombs) and
-  re-encodes it to PNG, which removes hidden payloads and metadata. Checking the extension or magic bytes alone
-  cannot do that.
-
-The controls that demonstrate understanding are written by hand: the review renderer (`review_render.py`), the
-authorisation decorators, the ownership and purchase-before-review checks, the login throttling (progressive delay
-per username + IP) and the redirect check (`app.py`, `security.py`).
-
-## Install and run on Windows (no internet needed)
+### Install and run on Windows
 
 `wheels/` holds every package for Python 3.12-3.14 on win_amd64, pinned in `requirements.txt`.
 
@@ -37,6 +22,17 @@ python app.py                # http://127.0.0.1:5000
 ```
 
 Optional demo data (6 products; sellers Seller1-2; customers Customer1, who bought and reviewed the Desk Lamp, and Customer2):
+
+| Username | Role | Created by | What it can do / demonstrates |
+|---|---|---|---|
+| `shopadmin` | admin | `python app.py init-db` | Manage users (suspend, unlock), activate/deactivate any product, edit any product, view analytics and the audit log |
+| `Seller1` | seller | `python seed_demo.py` | Owns Wireless Mouse, USB-C Cable, Mechanical Keyboard, Laptop Stand; gets 403 when editing Seller2's products |
+| `Seller2` | seller | `python seed_demo.py` | Owns Noise-Cancelling Headphones and Desk Lamp |
+| `Customer1` | user (customer) | `python seed_demo.py` | Has bought the Desk Lamp and left a formatted review on it |
+| `Customer2` | user (customer) | `python seed_demo.py` | No purchases, so the review form is refused (purchase-before-review) |
+
+Passwords are random and printed once when each account is created; only their Argon2id hashes are stored.
+Customers can also become sellers with the "Become a seller" button.
 
 ```
 python seed_demo.py          # safe to re-run; new demo passwords are printed ONCE (only hashes are stored)
