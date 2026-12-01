@@ -32,7 +32,7 @@ Passwords are random and printed once when each account is created; only their A
 Customers can also become sellers with the "Become a seller" button.
 
 ```
-python seed_demo.py          # safe to re-run; new demo passwords are printed ONCE (only hashes are stored)
+python seed_demo.py          # safe to re-run; new demo passwords are printed once (only hashes are stored)
 ```
 
 ## Tests and evidence
